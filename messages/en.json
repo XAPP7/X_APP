@@ -1,0 +1,151 @@
+{
+  "Metadata": {
+    "title": "X_APP · Every app you need. One subscription.",
+    "description": "Small, focused apps for meditation, home workouts, healthy habits, cycle tracking and more. One account and one subscription unlock them all."
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "brandHome": "X_APP home",
+    "learnMore": "Learn more"
+  },
+  "Nav": {
+    "label": "Main",
+    "apps": "Apps",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "signIn": "Sign in",
+    "getStarted": "Get X_APP",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Theme": {
+    "toggle": "Switch between light and dark theme",
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "Hero": {
+    "eyebrow": "One account · Every app",
+    "titleLine1": "Every app you need.",
+    "titleLine2": "One subscription.",
+    "lead": "Meditation, home workouts, healthy habits, cycle tracking and more. Small, focused apps for everyday life, all unlocked with a single X_APP account.",
+    "primaryCta": "Get all apps",
+    "secondaryCta": "Explore the apps",
+    "reassurance": "Cancel anytime in two clicks · Prices include VAT",
+    "dockLabel": "X_APP apps"
+  },
+  "Apps": {
+    "eyebrow": "The apps",
+    "title": "Small apps that do one thing well",
+    "lead": "Each app is focused, calm and free of clutter. Your subscription covers every app below, plus every new one we release.",
+    "status": {
+      "live": "Available",
+      "coming_soon": "Coming soon"
+    },
+    "onAppStore": "On the App Store"
+  },
+  "HowItWorks": {
+    "eyebrow": "How it works",
+    "title": "Simple by design",
+    "steps": {
+      "account": {
+        "title": "One account",
+        "body": "Sign in with Apple or your email. The same account works on this website and in every X_APP app."
+      },
+      "unlock": {
+        "title": "Every app, unlocked",
+        "body": "One subscription unlocks all our apps, including the ones we release later, at no extra cost."
+      },
+      "cancel": {
+        "title": "Cancel anytime",
+        "body": "Cancel from your account in two clicks. No calls, no questions, and you keep access until the end of the period you paid for."
+      }
+    }
+  },
+  "Pricing": {
+    "eyebrow": "Pricing",
+    "title": "One plan. Every app.",
+    "lead": "Pay yearly or monthly. Same apps, same account, cancel whenever you like.",
+    "billingPeriod": "Billing period",
+    "yearly": "Yearly",
+    "monthly": "Monthly",
+    "save": "Save {percent}%",
+    "perYear": "/ year",
+    "perMonth": "/ month",
+    "yearlyEquivalent": "That's about {amount} a month, billed once a year.",
+    "monthlyNote": "Billed every month.",
+    "vatIncluded": "VAT included",
+    "features": {
+      "allApps": "Every X_APP app, current and future",
+      "oneAccount": "One account on iPhone and the web",
+      "cancel": "Cancel anytime from your account",
+      "updates": "All updates and new features included"
+    },
+    "cta": "Continue",
+    "renewalYearly": "Renews automatically every year at {price} (VAT included) until you cancel. You can cancel anytime from your account and keep access until the end of the paid year.",
+    "renewalMonthly": "Renews automatically every month at {price} (VAT included) until you cancel. You can cancel anytime from your account and keep access until the end of the paid month.",
+    "withdrawal": "EU consumers can withdraw within 14 days of subscribing."
+  },
+  "Faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered",
+    "contact": "Still have a question? Write to us at <email>{address}</email>.",
+    "items": {
+      "what": {
+        "q": "What is X_APP?",
+        "a": "X_APP is a family of small, focused apps for everyday life: meditation, home workouts, healthy habits, cycle tracking and more. One subscription unlocks all of them."
+      },
+      "which": {
+        "q": "Which apps are included?",
+        "a": "All of them: every app available today and every app we release later, at no extra cost."
+      },
+      "account": {
+        "q": "Do I need a separate account for each app?",
+        "a": "No. Sign in once with Apple or your email. The same account works on this website and in every X_APP app."
+      },
+      "cancel": {
+        "q": "How do I cancel?",
+        "a": "Open your account, choose “Cancel subscription” and confirm. That's it: no calls and no questions. We email you a confirmation, and you keep access until the end of the period you've already paid for."
+      },
+      "withdrawal": {
+        "q": "Can I change my mind after subscribing?",
+        "a": "Yes. EU consumers can withdraw within 14 days of subscribing, without giving a reason, using our online withdrawal form. Because your apps unlock straight away, at checkout we ask you to confirm that you want access to start immediately. The withdrawal page explains exactly what this means for your refund."
+      },
+      "appStore": {
+        "q": "I already subscribe to one app through the App Store. What happens?",
+        "a": "Your App Store subscription keeps working. X_APP covers that app too, so you can cancel the App Store subscription in your Apple ID settings to avoid paying twice. Apple handles App Store billing, so we can't cancel or refund it for you."
+      },
+      "vat": {
+        "q": "Do prices include VAT?",
+        "a": "Yes. Prices shown to customers in the EU include VAT. Your country is confirmed at checkout, before you pay."
+      },
+      "data": {
+        "q": "What happens to my data?",
+        "a": "We only use your data to run your account and subscription. You can export or delete it at any time from your account, and analytics only run if you accept them in the cookie banner."
+      }
+    }
+  },
+  "Footer": {
+    "tagline": "Small, calm apps for everyday life. One subscription unlocks them all.",
+    "appsHeading": "Apps",
+    "productHeading": "X_APP",
+    "legalHeading": "Legal",
+    "pricing": "Pricing",
+    "account": "Your account",
+    "faq": "FAQ",
+    "terms": "Terms of sale",
+    "privacy": "Privacy policy",
+    "legalNotice": "Legal notice",
+    "cookies": "Cookie policy",
+    "withdrawal": "Right of withdrawal",
+    "cancel": "Cancel subscription / withdraw from contract",
+    "rights": "© {year} {company}. Registered in {country}."
+  },
+  "NotFound": {
+    "title": "This page wandered off",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Back to home"
+  }
+}

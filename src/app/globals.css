@@ -1,0 +1,684 @@
+@import "tailwindcss";
+
+/*
+ * X_APP design system
+ * ------------------------------------------------------------------
+ * Palette: forest / sage greens + warm sand. Surfaces: frosted "liquid glass".
+ * Theming: semantic tokens use light-dark(), so a single declaration covers both
+ * themes. The <html data-theme> attribute (set before paint by ThemeScript) pins
+ * a theme; without it the OS preference applies (also works without JS).
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
+
+  /* Raw palette (also available as Tailwind utilities, e.g. bg-forest-700) */
+  --color-forest-50: #f0f5f1;
+  --color-forest-100: #dce8de;
+  --color-forest-200: #bad2bf;
+  --color-forest-300: #8fb497;
+  --color-forest-400: #64916e;
+  --color-forest-500: #477552;
+  --color-forest-600: #365d40;
+  --color-forest-700: #2c4b35;
+  --color-forest-800: #243d2c;
+  --color-forest-900: #1d3124;
+  --color-forest-950: #0f1b13;
+
+  --color-sage-50: #f5f7f2;
+  --color-sage-100: #e8ede2;
+  --color-sage-200: #d3dcc8;
+  --color-sage-300: #b5c4a5;
+  --color-sage-400: #97aa84;
+  --color-sage-500: #7b9068;
+  --color-sage-600: #607252;
+  --color-sage-700: #4c5a42;
+  --color-sage-800: #3e4937;
+  --color-sage-900: #343d2f;
+  --color-sage-950: #1b2017;
+
+  --color-sand-50: #fbf8f1;
+  --color-sand-100: #f6f0e2;
+  --color-sand-200: #ece0c5;
+  --color-sand-300: #e0cba0;
+  --color-sand-400: #d2b27b;
+  --color-sand-500: #c79c5f;
+  --color-sand-600: #b48251;
+  --color-sand-700: #966744;
+  --color-sand-800: #7a543b;
+  --color-sand-900: #644632;
+  --color-sand-950: #362319;
+
+  /* Type scale (fluid) */
+  --text-display: clamp(2.875rem, 1.4rem + 5.6vw, 6.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 1.5rem;
+  --radius-glass: 2rem;
+
+  /* Motion. Springs are pre-computed damped-spring curves (stiffness/damping) as linear(). */
+  --ease-spring: linear(
+    0,
+    0.024,
+    0.086,
+    0.171,
+    0.269,
+    0.372,
+    0.474,
+    0.57,
+    0.657,
+    0.735,
+    0.802,
+    0.858,
+    0.905,
+    0.942,
+    0.971,
+    0.993,
+    1.009,
+    1.02,
+    1.026,
+    1.03,
+    1.031,
+    1.03,
+    1.029,
+    1.026,
+    1.023,
+    1.02,
+    1.017,
+    1.014,
+    1.011,
+    1.008,
+    1.006,
+    1.005,
+    1.003,
+    1.002,
+    1.001,
+    1
+  );
+  --ease-bounce: linear(
+    0,
+    0.043,
+    0.155,
+    0.308,
+    0.48,
+    0.652,
+    0.81,
+    0.944,
+    1.049,
+    1.123,
+    1.169,
+    1.19,
+    1.189,
+    1.174,
+    1.147,
+    1.116,
+    1.082,
+    1.05,
+    1.022,
+    0.999,
+    0.982,
+    0.971,
+    0.965,
+    0.963,
+    0.965,
+    0.969,
+    0.975,
+    0.981,
+    0.988,
+    0.993,
+    0.998,
+    1.002,
+    1.005,
+    1.006,
+    1.007,
+    1.006,
+    1.004,
+    1.002,
+    1
+  );
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Semantic colours as Tailwind utilities: bg-bg, text-fg, text-muted, bg-accent, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
+  --color-ring: var(--ring);
+  --color-live: var(--live);
+  --color-soon: var(--soon);
+}
+
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  /* Contrast (WCAG AA) is checked against the most transparent glass tint over the brightest backdrop. */
+  --bg: light-dark(#f3eee3, #0b130e);
+  --fg: light-dark(#14241a, #eef1e8);
+  --fg-muted: light-dark(#405042, #b2beae);
+  --accent: light-dark(#2c4b35, #c3d8c6);
+  --accent-hover: light-dark(#1f3727, #d9e8db);
+  --accent-fg: light-dark(#fbf8f1, #0f1b13);
+  /* Accent used as text (links, italic headline): darker/lighter than --accent for contrast on glass. */
+  --accent-ink: light-dark(#2c4b35, #bad2bf);
+  --line: light-dark(rgb(20 36 26 / 0.1), rgb(238 241 232 / 0.1));
+  --ring: light-dark(#365d40, #bad2bf);
+  --live: light-dark(#2c5a3a, #a9d3b3);
+  --soon: light-dark(#6b4831, #e6cfa5);
+
+  /* Glass */
+  --glass-tint: light-dark(rgb(255 252 245 / 0.56), rgb(26 40 31 / 0.52));
+  --glass-tint-strong: light-dark(rgb(255 252 245 / 0.8), rgb(17 28 21 / 0.8));
+  --glass-tint-subtle: light-dark(rgb(255 252 245 / 0.34), rgb(26 40 31 / 0.32));
+  --glass-highlight: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.1));
+  --glass-edge: light-dark(rgb(20 36 26 / 0.08), rgb(0 0 0 / 0.4));
+  --glass-shadow: light-dark(rgb(36 61 44 / 0.16), rgb(0 0 0 / 0.5));
+  --glass-blur: 20px;
+
+  /* Ambient background shapes */
+  --blob-1: light-dark(rgb(185 207 178 / 0.85), rgb(34 72 48 / 0.7));
+  --blob-2: light-dark(rgb(238 216 176 / 0.9), rgb(78 62 38 / 0.45));
+  --blob-3: light-dark(rgb(168 198 176 / 0.7), rgb(22 56 38 / 0.75));
+  --blob-4: light-dark(rgb(243 211 186 / 0.7), rgb(60 66 44 / 0.45));
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --glass-blur: 14px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 24%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Glass surfaces
+ * ------------------------------------------------------------------ */
+@layer components {
+  .glass {
+    --glass-bg: var(--glass-tint);
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      0 1px 2px 0 var(--glass-shadow),
+      0 20px 44px -24px var(--glass-shadow);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  }
+  /* Stronger tint: behind long text, forms and prices. */
+  .glass-strong {
+    --glass-bg: var(--glass-tint-strong);
+  }
+  .glass-subtle {
+    --glass-bg: var(--glass-tint-subtle);
+  }
+  /* For panels nested inside glass: a tint without a second blur pass. */
+  .glass-inset {
+    background-color: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.05));
+    border: 1px solid var(--line);
+  }
+
+  /* Eyebrow above section titles */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* Interactive springs (transform only: compositor-friendly) */
+  .press {
+    transition:
+      transform 420ms var(--ease-spring),
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 220ms ease;
+  }
+  .press:active {
+    transform: scale(0.96);
+    transition-duration: 140ms;
+  }
+  .lift {
+    transition:
+      transform 620ms var(--ease-spring),
+      box-shadow 320ms var(--ease-out-quint);
+  }
+  @media (hover: hover) {
+    .press:hover {
+      transform: translateY(-1px);
+    }
+    .press:active {
+      transform: scale(0.96);
+    }
+    .lift:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        0 2px 4px 0 var(--glass-shadow),
+        0 32px 60px -28px var(--glass-shadow);
+    }
+    .lift:hover .app-icon,
+    .dock-item:hover .app-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+  }
+  .lift:active {
+    transform: translateY(-2px) scale(0.99);
+    transition-duration: 160ms;
+  }
+  .app-icon {
+    transition: transform 700ms var(--ease-bounce);
+  }
+
+  /* Segmented control (radio based, works without JS) */
+  .segmented {
+    position: relative;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 0.3rem;
+    border-radius: 9999px;
+  }
+  .segmented-option {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+  .segmented-option:has(input:checked) {
+    color: var(--fg);
+  }
+  .segmented-option:has(input:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .segmented-indicator {
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline-start: 0.3rem;
+    width: calc((100% - 0.6rem) / var(--segments, 2));
+    border-radius: 9999px;
+    background: light-dark(#fffdf8, rgb(255 255 255 / 0.12));
+    box-shadow:
+      0 1px 2px var(--glass-shadow),
+      0 6px 16px -8px var(--glass-shadow);
+    transition: translate 520ms var(--ease-spring);
+  }
+  .segmented:has(.segmented-option:nth-of-type(2) input:checked) .segmented-indicator {
+    translate: 100% 0;
+  }
+  .segmented:has(.segmented-option:nth-of-type(3) input:checked) .segmented-indicator {
+    translate: 200% 0;
+  }
+
+  /* Show the block matching the selected plan (CSS only). */
+  [data-plan-scope]:has(input[name="plan"][value="yearly"]:checked) [data-plan-show="monthly"],
+  [data-plan-scope]:has(input[name="plan"][value="monthly"]:checked) [data-plan-show="yearly"] {
+    display: none;
+  }
+
+  /* FAQ accordion (native <details>) */
+  .faq-item > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item .faq-icon {
+    transition: rotate 420ms var(--ease-spring);
+  }
+  .faq-item[open] .faq-icon {
+    rotate: 45deg;
+  }
+
+  /* Progressive blur behind the floating header, so content scrolling into the gap above it
+     dissolves instead of showing sharp edges. */
+  .header-veil {
+    position: absolute;
+    inset: 0 0 -0.75rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 55%, transparent), transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
+
+  /* Mobile navigation sheet (Popover API, top layer) */
+  .nav-sheet {
+    inset: 0.75rem 0.75rem auto;
+    width: auto;
+    margin: 0;
+    border-radius: 1.75rem;
+    color: inherit;
+  }
+  .nav-sheet::backdrop {
+    background: rgb(10 20 14 / 0.25);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Ambient background: soft gradient shapes drifting slowly (transform only)
+ * ------------------------------------------------------------------ */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 80% at 50% -10%,
+      light-dark(rgb(255 253 247 / 0.9), rgb(30 52 38 / 0.5)),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--bg), light-dark(#ebe4d4, #08100b));
+}
+.ambient-blob {
+  position: absolute;
+  width: 62vmax;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--blob), transparent);
+  will-change: transform;
+}
+.ambient-blob:nth-child(1) {
+  --blob: var(--blob-1);
+  top: -24vmax;
+  left: -18vmax;
+}
+.ambient-blob:nth-child(2) {
+  --blob: var(--blob-2);
+  top: -10vmax;
+  right: -26vmax;
+}
+.ambient-blob:nth-child(3) {
+  --blob: var(--blob-3);
+  bottom: -30vmax;
+  left: 8vmax;
+}
+.ambient-blob:nth-child(4) {
+  --blob: var(--blob-4);
+  bottom: -18vmax;
+  right: -12vmax;
+  width: 44vmax;
+}
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------
+ * Motion (only when the user has not asked for reduced motion)
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .ambient-blob:nth-child(1) {
+    animation: drift-a 46s ease-in-out infinite alternate;
+  }
+  .ambient-blob:nth-child(2) {
+    animation: drift-b 54s ease-in-out infinite alternate;
+  }
+  .ambient-blob:nth-child(3) {
+    animation: drift-c 62s ease-in-out infinite alternate;
+  }
+  .ambient-blob:nth-child(4) {
+    animation: drift-a 50s ease-in-out -20s infinite alternate-reverse;
+  }
+
+  /* Page-load entrance for above-the-fold content */
+  .enter {
+    animation: enter 900ms var(--ease-out-quint) both;
+    animation-delay: calc(var(--enter-delay, 0) * 90ms);
+  }
+
+  /* Scroll reveal with CSS scroll-driven animations: no JS. Browsers without
+     support simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-delay, 0) * 4%) entry calc(55% + var(--reveal-delay, 0) * 4%);
+    }
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 480ms var(--ease-out-quint),
+      content-visibility 480ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+
+  .nav-sheet {
+    transition:
+      opacity 220ms ease,
+      translate 420ms var(--ease-spring),
+      display 420ms allow-discrete,
+      overlay 420ms allow-discrete;
+    opacity: 0;
+    translate: 0 -12px;
+  }
+  .nav-sheet:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .nav-sheet:popover-open {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(16vmax, 12vmax, 0) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-14vmax, 16vmax, 0) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(12vmax, -14vmax, 0) scale(1.08);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * View Transitions (page navigations via React <ViewTransition>)
+ * ------------------------------------------------------------------ */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: 160ms ease-in both vt-fade-out;
+}
+::view-transition-new(.page) {
+  animation:
+    260ms ease-out 100ms both vt-fade-in,
+    520ms var(--ease-spring) both vt-rise;
+}
+::view-transition-group(.morph) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    translate: 0 14px;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Accessibility preferences
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Users who ask for less transparency get solid surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tint: light-dark(#fbf8f1, #16221a);
+    --glass-tint-strong: light-dark(#fffdf8, #121c16);
+    --glass-tint-subtle: light-dark(#f7f2e7, #18251c);
+  }
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-muted: var(--fg);
+    --glass-edge: light-dark(rgb(20 36 26 / 0.45), rgb(238 241 232 / 0.45));
+    --glass-tint: var(--glass-tint-strong);
+  }
+}
+
+/* No backdrop-filter support: fall back to an opaque tint so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    --glass-bg: var(--glass-tint-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .glass {
+    border: 1px solid CanvasText;
+  }
+  .ambient {
+    display: none;
+  }
+}
