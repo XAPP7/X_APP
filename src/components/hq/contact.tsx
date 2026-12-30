@@ -23,14 +23,14 @@ export function Contact() {
           <ContactButton href={open?.href ?? null} />
         </Reveal>
         <Reveal delay={0.15}>
-          <dl className="bg-void mt-14 grid border-t border-white/15 sm:grid-cols-3 lg:mt-20">
+          <dl className="bg-void mt-14 grid border-t border-white/15 lg:mt-20 lg:grid-cols-3">
             {CONTACT_CHANNELS.map((channel) => (
               <div
                 key={channel.label}
-                className="flex items-baseline justify-between gap-4 border-b border-white/15 py-5 sm:block sm:border-b-0 sm:py-6"
+                className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/15 py-5 lg:block lg:border-b-0 lg:py-6"
               >
                 <dt className="text-ash">{channel.label}</dt>
-                <dd className="text-lg font-semibold sm:mt-1">
+                <dd className="min-w-0 text-lg font-semibold wrap-anywhere lg:mt-1">
                   {channel.href && channel.value ? (
                     <a href={channel.href} className="link">
                       {channel.value}

@@ -32,7 +32,7 @@ interface ContactChannel {
  * and the contact button starts pointing at the first channel that has an `href`.
  */
 export const CONTACT_CHANNELS: readonly ContactChannel[] = [
-  { label: "Email", value: null, href: null },
-  { label: "Phone", value: null, href: null },
+  { label: "Email", value: "Adamzaouali77@gmail.com", href: "mailto:Adamzaouali77@gmail.com" },
+  { label: "Phone", value: "+352 61 753 151", href: "tel:+35261753151" },
   { label: "Social", value: null, href: null },
 ];
