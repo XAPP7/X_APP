@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import { EnCours } from "@/components/hq/en-cours";
 import { PageTransition } from "@/components/hq/page-transition";
 import { ProjectEmblem } from "@/components/hq/project-emblem";
 import { ProjectProgress } from "@/components/hq/project-progress";
@@ -41,8 +42,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     <PageTransition>
       <main id="main" tabIndex={-1} className="outline-none">
         <ViewTransition name={`emblem-${project.slug}`} share="emblem" default="none">
-          <div className="bg-void h-[38svh] min-h-64 lg:h-[52svh]">
+          <div className="bg-void relative h-[38svh] min-h-64 lg:h-[52svh]">
             <ProjectEmblem slug={project.slug} live className="size-full" />
+            <EnCours />
           </div>
         </ViewTransition>
 

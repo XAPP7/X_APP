@@ -4,6 +4,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { ViewTransition, type PointerEvent } from "react";
 import { FOUNDERS, type CatalogueProject } from "@/lib/hq/projects";
+import { EnCours } from "./en-cours";
 import { ProjectEmblem } from "./project-emblem";
 
 /** Moves the card's light to the pointer without re-rendering. */
@@ -18,8 +19,9 @@ export function ProjectCard({ project, className }: { project: CatalogueProject;
   return (
     <article onPointerMove={followPointer} className={clsx("card cut flex h-full flex-col p-px", className)}>
       <ViewTransition name={`emblem-${project.slug}`} share="emblem" default="none">
-        <div className="cut-clip bg-void h-52 grow sm:h-60">
+        <div className="cut-clip bg-void relative h-52 grow sm:h-60">
           <ProjectEmblem slug={project.slug} className="size-full" />
+          <EnCours />
         </div>
       </ViewTransition>
       <div aria-hidden className="card-light pointer-events-none absolute inset-px" />
