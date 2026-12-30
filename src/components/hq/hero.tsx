@@ -18,13 +18,13 @@ export function Hero() {
       <div className="gutter relative flex grow flex-col justify-end pt-[34svh] pb-10 lg:pt-24 lg:pb-14">
         <h1 className="display text-[clamp(2.6rem,12.4vw,5.5rem)] lg:text-[clamp(4.5rem,7.5vw,8.75rem)]">
           <span className="rise block" style={delay(0)}>
-            We don’t{" "}
-            <span className="block">
-              <GlitchText text="follow." delay={3} className="[font-kerning:none]" />
-            </span>
+            <GlitchText text="Escape" delay={3} />
           </span>
           <span className="rise block" style={delay(110)}>
-            We <GlitchText text="build." delay={3.12} className="glow text-red" />
+            the{" "}
+            <span className="block sm:inline">
+              <GlitchText text="Matrix" delay={3.12} className="glow text-red" />
+            </span>
           </span>
         </h1>
 

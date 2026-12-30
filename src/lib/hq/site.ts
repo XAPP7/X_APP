@@ -4,7 +4,7 @@ const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const hq = {
   name: "ADAM × ARSÈNE",
-  title: "ADAM × ARSÈNE — We don’t follow. We build.",
+  title: "ADAM × ARSÈNE — Escape the Matrix",
   description:
     "Two minds. One vision. Multiple projects. The digital headquarters of Adam and Arsène, building the next generation of digital products.",
   url:
