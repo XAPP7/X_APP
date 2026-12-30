@@ -9,7 +9,7 @@ One Next.js app, two sites with separate root layouts and design systems:
 
 ## ADAM × ARSÈNE: where to change things
 
-- **Projects:** `src/lib/hq/projects.ts`. A new project also needs an emblem in `src/components/hq/project-emblem.tsx` and a column span in `project-directory.tsx`.
+- **Projects:** `src/lib/hq/projects.ts` (including `progress` in % and `release` date). A new project also needs an emblem in `src/components/hq/project-emblem.tsx` and a column span in `project-directory.tsx`.
 - **Contact details:** `CONTACT_CHANNELS` in `src/lib/hq/site.ts`. Fill in `value` and `href`; the placeholder and the contact button become real links.
 - **Colours, type, motion:** `src/app/(hq)/hq.css`.
 - **Intro:** `src/components/hq/intro.tsx` (sequence and timings), `src/lib/hq/intro-scene.ts` (canvas), `src/lib/hq/intro-state.ts` (plays once per browser session, home page only).

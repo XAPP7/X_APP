@@ -516,6 +516,20 @@ html[data-intro="exit"] .rise {
   }
 }
 
+/* Project progress: a bar cut into ticks, filling once when the page opens. */
+.progress-ticks {
+  mask-image: repeating-linear-gradient(to right, #000 0 6px, transparent 6px 10px);
+}
+.progress-fill {
+  transform-origin: left;
+  animation: progress-fill 1.4s var(--ease-out-expo) 400ms both;
+}
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* Founder figures: the line texture drifts inside each half of the ×. */
 .drift-x {
   animation: drift-x 1.6s linear infinite;

@@ -16,6 +16,10 @@ export interface Project {
   founder: FounderId;
   category: string;
   status: string;
+  /** Percentage completed, 0–100. `null` hides the progress bar (private projects). */
+  progress: number | null;
+  /** Release date as shown to visitors. */
+  release: string;
   description: string;
 }
 
@@ -32,6 +36,8 @@ export const PROJECTS = [
     founder: "adam",
     category: "Web Platform",
     status: "In Development",
+    progress: 40,
+    release: "To be announced",
     description: "Official showcase website and digital ecosystem for X_APP.",
   },
   {
@@ -42,6 +48,8 @@ export const PROJECTS = [
     founder: "arsene",
     category: "Upcoming Project",
     status: "In Development",
+    progress: 45,
+    release: "1 January 2027",
     description: "A future digital project currently being developed.",
   },
   {
@@ -52,6 +60,8 @@ export const PROJECTS = [
     founder: "arsene",
     category: "SaaS / Education",
     status: "In Development",
+    progress: 35,
+    release: "15 January 2027",
     description: "A SaaS project designed around helping beginners.",
   },
   {
@@ -61,6 +71,8 @@ export const PROJECTS = [
     founder: "arsene",
     category: "Productivity",
     status: "In Development",
+    progress: 30,
+    release: "25 January 2027",
     description: "A productivity experience with a 3D-inspired visual universe.",
   },
   {
@@ -69,7 +81,9 @@ export const PROJECTS = [
     name: "X_AI AGENT",
     founder: "adam",
     category: "Artificial Intelligence",
-    status: "In Development",
+    status: "Private Business",
+    progress: null,
+    release: "Place Canceled",
     description: "An AI agent project designed to explore intelligent automation.",
   },
   {
@@ -79,6 +93,8 @@ export const PROJECTS = [
     founder: "adam",
     category: "Application / Wellness",
     status: "In Development",
+    progress: 45,
+    release: "1 January 2027",
     description: "A digital application project.",
   },
   {
@@ -89,6 +105,8 @@ export const PROJECTS = [
     founder: "arsene",
     category: "Digital Project",
     status: "In Development",
+    progress: 20,
+    release: "1 February 2027",
     description: "A project currently in development.",
   },
 ] as const satisfies readonly Project[];

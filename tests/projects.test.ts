@@ -19,6 +19,14 @@ describe("project catalogue", () => {
     expect(getNeighbours("mediation").next.slug).toBe("x-app");
   });
 
+  it("keeps progress within 0–100", () => {
+    for (const { progress } of projects) {
+      if (progress === null) continue;
+      expect(progress).toBeGreaterThanOrEqual(0);
+      expect(progress).toBeLessThanOrEqual(100);
+    }
+  });
+
   it("returns undefined for unknown slugs", () => {
     expect(getProject("nope")).toBeUndefined();
   });

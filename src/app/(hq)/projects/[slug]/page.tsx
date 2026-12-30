@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageTransition } from "@/components/hq/page-transition";
 import { ProjectEmblem } from "@/components/hq/project-emblem";
+import { ProjectProgress } from "@/components/hq/project-progress";
 import { FOUNDERS, getNeighbours, getProject, projects, type CatalogueProject } from "@/lib/hq/projects";
 
 // Fully prerendered; also makes unknown slugs answer with a real 404 status.
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     ["Founder", FOUNDERS[project.founder].name],
     ["Category", project.category],
     ["Status", project.status],
+    ["Release", project.release],
   ];
 
   return (
@@ -56,7 +58,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {project.name}
           </h1>
           <p className="mt-6 max-w-[34ch] text-xl text-[#c4c4c4] lg:text-2xl">{project.description}</p>
-          <dl className="mt-12 grid border-t border-white/15 sm:grid-cols-3">
+          {project.progress !== null && <ProjectProgress value={project.progress} />}
+          <dl className="mt-12 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map(([label, value]) => (
               <div
                 key={label}
