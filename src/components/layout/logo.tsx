@@ -21,7 +21,7 @@ export function Logo({ className }: { className?: string }) {
   const t = useTranslations("Common");
   return (
     <Link
-      href="/"
+      href="/x-app"
       aria-label={t("brandHome")}
       className={cn("press inline-flex items-center gap-2.5 rounded-full", className)}
     >

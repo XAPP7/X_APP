@@ -1,0 +1,602 @@
+@import "tailwindcss" source(none);
+@source "../../components/hq";
+@source "./";
+@source "../global-not-found.tsx";
+
+/*
+ * ADAM × ARSÈNE design system
+ * ------------------------------------------------------------------
+ * One dark theme. Red is light: it marks what is alive or actionable, never decoration behind text.
+ * The motif is the × between two names: glyph field, founder cards, emblems and cut corners all
+ * reuse its diagonals.
+ */
+
+@theme {
+  --color-*: initial;
+  --color-void: #050505;
+  --color-plate: #0b0a0a;
+  --color-line: #242020;
+  --color-red: #ff1e35;
+  --color-blood: #8b0015;
+  --color-white: #ffffff;
+  --color-ash: #888888;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-white);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-red);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility display {
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility gutter {
+  padding-inline: max(1.25rem, 4vw, env(safe-area-inset-left, 0px));
+}
+
+/* Cut-corner surfaces. The shape is painted by pseudo-elements so focus outlines are never clipped. */
+@utility cut {
+  --cut: 1.25rem;
+  --edge: var(--color-line);
+  --fill: var(--color-plate);
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+  }
+  &::before {
+    inset: 0;
+    background: var(--edge);
+    transition: background-color 300ms;
+  }
+  &::after {
+    inset: 1px;
+    background: var(--fill);
+    transition: background-color 300ms;
+  }
+}
+
+/* Content inside a cut surface that must follow its corners (artwork). */
+@utility cut-clip {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+@layer components {
+  .btn {
+    @apply cut;
+    --cut: 0.875rem;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.75rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition:
+      color 200ms,
+      transform 200ms var(--ease-out-expo);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-solid {
+    --edge: var(--color-red);
+    --fill: var(--color-white);
+    color: var(--color-void);
+  }
+  .btn-outline {
+    --edge: #4a4444;
+    --fill: var(--color-void);
+    color: var(--color-white);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      --edge: var(--color-red);
+      --fill: var(--color-red);
+      color: var(--color-void);
+    }
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition: color 200ms;
+  }
+  .link:hover {
+    color: var(--color-red);
+  }
+}
+
+/* Glitch typography ------------------------------------------------ */
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-text-fill-color: currentColor;
+}
+.glitch::before {
+  color: var(--color-red);
+}
+.glitch::after {
+  color: var(--color-blood);
+}
+
+/* Short bursts with long rests: a fault in the signal, not a permanent wobble. */
+.glitch-idle::before {
+  animation: glitch-a 7s steps(1, end) var(--glitch-delay, 2s) infinite;
+}
+.glitch-idle::after {
+  animation: glitch-b 7s steps(1, end) var(--glitch-delay, 2s) infinite;
+}
+.glitch-once::before {
+  animation: glitch-a 700ms steps(1, end) both;
+}
+.glitch-once::after {
+  animation: glitch-b 700ms steps(1, end) both;
+}
+.glitch-once > span {
+  display: inline-block;
+  animation: glitch-base 600ms steps(1, end) both;
+}
+
+@keyframes glitch-a {
+  0% {
+    opacity: 1;
+    clip-path: inset(12% 0 66% 0);
+    transform: translateX(-0.07em);
+  }
+  2% {
+    clip-path: inset(58% 0 18% 0);
+    transform: translateX(0.06em);
+  }
+  4% {
+    clip-path: inset(34% 0 48% 0);
+    transform: translateX(-0.04em);
+  }
+  6%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glitch-b {
+  0% {
+    opacity: 1;
+    clip-path: inset(70% 0 8% 0);
+    transform: translateX(0.08em);
+  }
+  2% {
+    clip-path: inset(6% 0 78% 0);
+    transform: translateX(-0.06em);
+  }
+  4% {
+    clip-path: inset(46% 0 36% 0);
+    transform: translateX(0.04em);
+  }
+  6%,
+  100% {
+    opacity: 0;
+  }
+}
+/* The one-shot reveal is only 700 ms, so its bursts are spread over the whole run. */
+.glitch-once::before {
+  animation-name: glitch-reveal-a;
+}
+.glitch-once::after {
+  animation-name: glitch-reveal-b;
+}
+@keyframes glitch-reveal-a {
+  0% {
+    opacity: 1;
+    clip-path: inset(40% 0 44% 0);
+    transform: translateX(-0.3em);
+  }
+  18% {
+    clip-path: inset(8% 0 62% 0);
+    transform: translateX(0.18em);
+  }
+  36% {
+    clip-path: inset(62% 0 10% 0);
+    transform: translateX(-0.12em);
+  }
+  54% {
+    clip-path: inset(22% 0 50% 0);
+    transform: translateX(0.07em);
+  }
+  72% {
+    clip-path: inset(0);
+    transform: translateX(-0.03em);
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glitch-reveal-b {
+  0% {
+    opacity: 1;
+    clip-path: inset(54% 0 30% 0);
+    transform: translateX(0.36em);
+  }
+  18% {
+    clip-path: inset(70% 0 4% 0);
+    transform: translateX(-0.2em);
+  }
+  36% {
+    clip-path: inset(4% 0 74% 0);
+    transform: translateX(0.14em);
+  }
+  54% {
+    clip-path: inset(48% 0 26% 0);
+    transform: translateX(-0.08em);
+  }
+  72% {
+    clip-path: inset(0);
+    transform: translateX(0.04em);
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glitch-base {
+  0% {
+    clip-path: inset(46% 0 46% 0);
+  }
+  20% {
+    clip-path: inset(10% 0 58% 0);
+    transform: translateX(0.05em);
+  }
+  40% {
+    clip-path: inset(0 0 34% 0);
+    transform: translateX(-0.03em);
+  }
+  60% {
+    clip-path: inset(28% 0 0 0);
+  }
+  80%,
+  100% {
+    clip-path: none;
+    transform: none;
+  }
+}
+
+/* Intro ------------------------------------------------------------- */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+html[data-intro] .intro {
+  display: block;
+}
+html[data-intro="play"] .intro {
+  background: var(--color-void);
+}
+html[data-intro="play"] {
+  overflow: hidden;
+}
+
+.shutter {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.1%;
+  background: var(--color-void);
+}
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 46% at 50% 50%, rgb(5 5 5 / 0.92) 30%, transparent 100%);
+}
+
+/* Hero entrance: held while the intro covers the page, released as the shutters open. */
+.rise {
+  animation: rise 900ms var(--ease-out-expo) var(--d, 0ms) both;
+}
+html[data-intro="play"] .rise {
+  animation-play-state: paused;
+}
+html[data-intro="exit"] .rise {
+  animation-delay: calc(var(--d, 0ms) + 900ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/* Ambient ----------------------------------------------------------- */
+
+.live-dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  background: var(--color-red);
+  box-shadow: 0 0 0.625rem var(--color-red);
+  animation: blink 2s steps(1, end) infinite;
+}
+@keyframes blink {
+  70% {
+    opacity: 0.25;
+  }
+}
+
+.glow {
+  text-shadow: 0 0 0.45em rgb(255 30 53 / 0.45);
+}
+
+/* Project cards ----------------------------------------------------- */
+
+.card {
+  --mx: 50%;
+  --my: 0%;
+}
+.card-light {
+  background: radial-gradient(22rem circle at var(--mx) var(--my), rgb(255 30 53 / 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.card:hover .card-light {
+  opacity: 1;
+}
+.card:hover,
+.card:focus-within {
+  --edge: var(--color-red);
+}
+
+/* Emblems. Parts rest in place; `.live-art` (hover, focus, or always on touch and detail pages) runs them. */
+.art * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art [class*="a-"] {
+  animation-play-state: paused;
+}
+.card:hover .art [class*="a-"],
+.card:focus-within .art [class*="a-"],
+.art.live-art [class*="a-"] {
+  animation-play-state: running;
+}
+@media (hover: none) {
+  .card .art [class*="a-"] {
+    animation-play-state: running;
+  }
+}
+.a-tile {
+  animation: a-tile 2.4s ease-in-out var(--i, 0s) infinite;
+}
+.a-shift {
+  animation: a-shift 2.4s var(--ease-in-out-quart) var(--i, 0s) infinite;
+}
+.a-climb {
+  animation: a-climb 4s var(--ease-in-out-quart) infinite;
+}
+.a-build {
+  animation: a-build 3s ease-in-out var(--i, 0s) infinite;
+}
+.a-pulse {
+  animation: a-pulse 2.4s linear var(--i, 0s) infinite;
+}
+.a-breathe {
+  animation: a-breathe 6s ease-in-out var(--i, 0s) infinite;
+}
+.a-meet-l {
+  animation: a-meet-l 5s ease-in-out infinite;
+}
+.a-meet-r {
+  animation: a-meet-r 5s ease-in-out infinite;
+}
+@keyframes a-tile {
+  40% {
+    transform: scale(0.72);
+  }
+}
+@keyframes a-shift {
+  50% {
+    transform: translateX(8px);
+  }
+}
+@keyframes a-climb {
+  0%,
+  10% {
+    transform: none;
+  }
+  18%,
+  26% {
+    transform: translate(56px, -30px);
+  }
+  34%,
+  42% {
+    transform: translate(112px, -60px);
+  }
+  50%,
+  58% {
+    transform: translate(168px, -90px);
+  }
+  66%,
+  88% {
+    transform: translate(224px, -120px);
+  }
+}
+@keyframes a-build {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes a-pulse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+@keyframes a-breathe {
+  50% {
+    transform: scale(1.16);
+  }
+}
+@keyframes a-meet-l {
+  50% {
+    transform: translateX(14px);
+  }
+}
+@keyframes a-meet-r {
+  50% {
+    transform: translateX(-14px);
+  }
+}
+
+/* Founder figures: the line texture drifts inside each half of the ×. */
+.drift-x {
+  animation: drift-x 1.6s linear infinite;
+  animation-play-state: paused;
+}
+.drift-y {
+  animation: drift-y 1.6s linear infinite;
+  animation-play-state: paused;
+}
+.founder:hover :is(.drift-x, .drift-y) {
+  animation-play-state: running;
+}
+@media (hover: none) {
+  .drift-x,
+  .drift-y {
+    animation-play-state: running;
+  }
+}
+@keyframes drift-x {
+  to {
+    transform: translateX(16px);
+  }
+}
+@keyframes drift-y {
+  to {
+    transform: translateY(16px);
+  }
+}
+
+/* Page transitions (React <ViewTransition>) ------------------------- */
+
+::view-transition {
+  pointer-events: none;
+  background: var(--color-void);
+}
+::view-transition-group(hq-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(hq-header) {
+  display: none;
+}
+::view-transition-new(hq-header) {
+  animation: none;
+}
+::view-transition-old(.hq-page) {
+  animation: 220ms ease-in both vt-out;
+}
+::view-transition-new(.hq-page) {
+  animation: 620ms var(--ease-in-out-quart) 80ms both vt-wipe;
+}
+::view-transition-group(.emblem) {
+  animation-duration: 620ms;
+  animation-timing-function: var(--ease-in-out-quart);
+  z-index: 50;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-wipe {
+  from {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

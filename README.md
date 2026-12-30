@@ -1,3 +1,20 @@
+# ADAM × ARSÈNE headquarters + X_APP website
+
+One Next.js app, two sites with separate root layouts and design systems:
+
+| Site                                                    | Routes                  | Code                                                                    |
+| ------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------------- |
+| **ADAM × ARSÈNE**, the public showcase of every project | `/`, `/projects/[slug]` | `src/app/(hq)`, `src/components/hq`, `src/lib/hq`                       |
+| **X_APP**, product site, unfinished and `noindex`       | `/x-app`                | `src/app/[locale]`, the rest of `src/components`, `src/lib`, `messages` |
+
+## ADAM × ARSÈNE: where to change things
+
+- **Projects:** `src/lib/hq/projects.ts`. A new project also needs an emblem in `src/components/hq/project-emblem.tsx` and a column span in `project-directory.tsx`.
+- **Contact details:** `CONTACT_CHANNELS` in `src/lib/hq/site.ts`. Fill in `value` and `href`; the placeholder and the contact button become real links.
+- **Colours, type, motion:** `src/app/(hq)/hq.css`.
+- **Intro:** `src/components/hq/intro.tsx` (sequence and timings), `src/lib/hq/intro-scene.ts` (canvas), `src/lib/hq/intro-state.ts` (plays once per browser session, home page only).
+- **Before going live:** set `NEXT_PUBLIC_SITE_URL` to the real domain (used by canonical URLs, sitemap and share image).
+
 # X_APP website
 
 Marketing site and account hub for the X_APP family of apps: lists every app and sells the single subscription that unlocks all of them with one account.
@@ -12,7 +29,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 (X_APP is at http://localhost:3000/x-app).
 
 ## Scripts
 

@@ -55,7 +55,7 @@ export async function SiteFooter() {
             </h2>
             <ul className="flex flex-col gap-2.5 text-sm">
               <li>
-                <Link href="/#pricing" className={linkClass}>
+                <Link href="/x-app#pricing" className={linkClass}>
                   {t("pricing")}
                 </Link>
               </li>
@@ -65,7 +65,7 @@ export async function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className={linkClass}>
+                <Link href="/x-app#faq" className={linkClass}>
                   {t("faq")}
                 </Link>
               </li>

@@ -31,10 +31,10 @@ export function Hero({ apps }: { apps: AppRecord[] }) {
         </p>
 
         <div className="enter mt-10 flex flex-col items-center gap-3 sm:flex-row" style={delay(3)}>
-          <ButtonLink href="/#pricing" size="lg">
+          <ButtonLink href="/x-app#pricing" size="lg">
             {t("primaryCta")}
           </ButtonLink>
-          <ButtonLink href="/#apps" size="lg" variant="glass">
+          <ButtonLink href="/x-app#apps" size="lg" variant="glass">
             {t("secondaryCta")}
             <ArrowDownIcon />
           </ButtonLink>

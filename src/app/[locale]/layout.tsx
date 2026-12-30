@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: t("title"), template: `%s · ${site.name}` },
     description: t("description"),
     applicationName: site.name,
+    // Unfinished: several links lead to later phases. Remove when X_APP is ready to be found.
+    robots: { index: false, follow: false },
     openGraph: { type: "website", siteName: site.name, title: t("title"), description: t("description") },
   };
 }

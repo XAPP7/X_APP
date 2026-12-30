@@ -40,7 +40,7 @@ export function SiteHeader() {
           <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">
             {t("signIn")}
           </ButtonLink>
-          <ButtonLink href="/#pricing" size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href="/x-app#pricing" size="sm" className="hidden sm:inline-flex">
             {t("getStarted")}
           </ButtonLink>
           <MobileNav
@@ -48,7 +48,7 @@ export function SiteHeader() {
               ...item,
               href: localized(item.href),
             }))}
-            cta={{ href: localized("/#pricing"), label: t("getStarted") }}
+            cta={{ href: localized("/x-app#pricing"), label: t("getStarted") }}
             labels={{ open: t("openMenu"), close: t("closeMenu"), nav: t("label") }}
           />
         </div>

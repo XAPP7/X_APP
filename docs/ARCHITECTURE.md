@@ -1,4 +1,7 @@
-# Architecture
+# Architecture (X_APP)
+
+> X_APP is served under `/x-app`; `/` belongs to the ADAM × ARSÈNE site (see the README). The routes planned below
+> predate that move: place them under `src/app/[locale]/x-app/`.
 
 ## Phases
 
@@ -16,7 +19,7 @@ English is served without a prefix. French will live under `/fr/...` once enable
 
 | Route                                                         | Purpose                                                                                                                  | Phase |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----- |
-| `/`                                                           | Home: hero, app grid, how it works, pricing block, FAQ                                                                   | 1     |
+| `/x-app`                                                      | Home: hero, app grid, how it works, pricing block, FAQ                                                                   | 1     |
 | `/apps`                                                       | All apps (full grid)                                                                                                     | 2     |
 | `/apps/[slug]`                                                | App page: screenshots, features, App Store button, "Included in X_APP"                                                   | 2     |
 | `/pricing`                                                    | One plan, yearly by default / monthly option, renewal terms and pre-contract info before payment                         | 3     |

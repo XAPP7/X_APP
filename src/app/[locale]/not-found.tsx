@@ -14,7 +14,7 @@ export default function NotFound() {
             <p className="font-display text-7xl text-accent-ink">404</p>
             <h1 className="font-display text-4xl">{t("title")}</h1>
             <p className="text-muted">{t("body")}</p>
-            <ButtonLink href="/">{t("home")}</ButtonLink>
+            <ButtonLink href="/x-app">{t("home")}</ButtonLink>
           </div>
         </Container>
       </main>
