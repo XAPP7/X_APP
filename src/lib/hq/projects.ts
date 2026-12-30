@@ -37,7 +37,7 @@ export const PROJECTS = [
     category: "Web Platform",
     status: "In Development",
     progress: 40,
-    release: "To be announced",
+    release: "1 January 2027",
     description: "Official showcase website and digital ecosystem for X_APP.",
   },
   {
