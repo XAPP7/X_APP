@@ -21,7 +21,7 @@ export function ProjectCard({ project, className }: { project: CatalogueProject;
       <ViewTransition name={`emblem-${project.slug}`} share="emblem" default="none">
         <div className="cut-clip bg-void relative h-52 grow sm:h-60">
           <ProjectEmblem slug={project.slug} className="size-full" />
-          <ProjectMark isPrivate={project.progress === null} />
+          <ProjectMark progress={project.progress} />
         </div>
       </ViewTransition>
       <div aria-hidden className="card-light pointer-events-none absolute inset-px" />

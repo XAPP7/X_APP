@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <ViewTransition name={`emblem-${project.slug}`} share="emblem" default="none">
           <div className="bg-void relative h-[38svh] min-h-64 lg:h-[52svh]">
             <ProjectEmblem slug={project.slug} live className="size-full" />
-            <ProjectMark isPrivate={project.progress === null} />
+            <ProjectMark progress={project.progress} />
           </div>
         </ViewTransition>
 
